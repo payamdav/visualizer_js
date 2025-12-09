@@ -1,0 +1,23 @@
+{
+  "name": "visualizer_js",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild index=src/index.js --bundle --sourcemap --outdir=js --format=esm",
+    "bw": "esbuild index=src/index.js --bundle --outdir=js --sourcemap --watch --format=esm",
+    "build_iife": "esbuild index=src/index.js --bundle --outdir=js",
+    "bw_iife": "esbuild index=src/index.js --bundle --outdir=js --sourcemap --watch"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.1"
+  },
+  "dependencies": {
+    "h5wasm": "^0.8.8",
+    "jsfive": "^0.4.0",
+    "scichart": "^4.0.923"
+  }
+}
