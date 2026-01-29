@@ -1,6 +1,7 @@
 import {
     SciChartSurface,
     NumericAxis,
+    DateTimeNumericAxis,
     EAutoRange,
     XyDataSeries,
     FastLineRenderableSeries,
@@ -40,9 +41,8 @@ async function createChart() {
     const { sciChartSurface, wasmContext } = chart;
 
     // Configure X Axis (timestamps)
-    const xAxis = new NumericAxis(wasmContext, {
-        axisTitle: "Time",
-        autoRange: EAutoRange.Always
+    const xAxis = new DateTimeNumericAxis(wasmContext, {
+        axisTitle: "Time"
     });
     sciChartSurface.xAxes.add(xAxis);
 
@@ -62,7 +62,7 @@ async function createChart() {
     sciChartSurface.chartModifiers.add(new LegendModifier({ showCheckboxes: true }));
 
     // Step B: Construct Raw Price Series
-    const rawT = points.map(pt => pt.t);
+    const rawT = points.map(pt => pt.t / 1000);  // Convert ms to seconds for DateTimeNumericAxis
     const rawP = points.map(pt => pt.p);
 
     const rawPriceDataSeries = new XyDataSeries(wasmContext, {
@@ -97,12 +97,12 @@ async function createChart() {
         const globalIntercept = seg.global_intercept; // bps
 
         // Calculate Start Point (x_normalized = 0)
-        const x_start = ts1;
+        const x_start = ts1 / 1000;  // Convert ms to seconds for DateTimeNumericAxis
         const y_start_normalized = globalIntercept;  // slope * 0 + intercept
         const y_start = startPrice * (1 + y_start_normalized / 10000);
 
         // Calculate End Point
-        const x_end = ts2;
+        const x_end = ts2 / 1000;  // Convert ms to seconds for DateTimeNumericAxis
         const durationSec = (ts2 - ts1) / 1000;  // Duration in seconds
         const y_end_normalized = globalSlope * durationSec + globalIntercept;
         const y_end = startPrice * (1 + y_end_normalized / 10000);
